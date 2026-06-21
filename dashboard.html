@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-home-lg"></i>
+            <span>Smart Home Control</span>
+        </div>
+        <div class="nav-controls">
+            <button id="themeToggle" class="theme-btn" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button id="logoutBtn" class="logout-btn" title="Logout">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <header class="dashboard-header">
+            <h1>Welcome to Smart Home</h1>
+            <p>Control all your devices from one place</p>
+        </header>
+
+        <div class="rooms-grid">
+            <!-- Living Room -->
+            <section class="room-card" data-room="living">
+                <div class="room-header">
+                    <i class="fas fa-couch"></i>
+                    <h2>Living Room</h2>
+                </div>
+                <div class="devices-grid">
+                    <div class="device-card" data-device="light-living">
+                        <div class="device-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Light</h3>
+                        </div>
+                        <div class="device-status">
+                            <span id="light-living-status" class="status off">OFF</span>
+                        </div>
+                        <button class="device-toggle" data-device="light-living">
+                            <i class="fas fa-power-off"></i>
+                        </button>
+                        <div class="timer-control">
+                            <input type="number" id="timer-light-living" min="1" max="60" placeholder="Timer (min)">
+                            <button class="timer-btn" data-device="light-living">Set</button>
+                        </div>
+                    </div>
+
+                    <div class="device-card" data-device="fan-living">
+                        <div class="device-header">
+                            <i class="fas fa-fan"></i>
+                            <h3>Fan</h3>
+                        </div>
+                        <div class="device-status">
+                            <span id="fan-living-status" class="status off">OFF</span>
+                        </div>
+                        <button class="device-toggle" data-device="fan-living">
+                            <i class="fas fa-power-off"></i>
+                        </button>
+                        <div class="timer-control">
+                            <input type="number" id="timer-fan-living" min="1" max="60" placeholder="Timer (min)">
+                            <button class="timer-btn" data-device="fan-living">Set</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bedroom -->
+            <section class="room-card" data-room="bedroom">
+                <div class="room-header">
+                    <i class="fas fa-bed"></i>
+                    <h2>Bedroom</h2>
+                </div>
+                <div class="devices-grid">
+                    <div class="device-card" data-device="light-bedroom">
+                        <div class="device-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Light</h3>
+                        </div>
+                        <div class="device-status">
+                            <span id="light-bedroom-status" class="status off">OFF</span>
+                        </div>
+                        <button class="device-toggle" data-device="light-bedroom">
+                            <i class="fas fa-power-off"></i>
+                        </button>
+                        <div class="timer-control">
+                            <input type="number" id="timer-light-bedroom" min="1" max="60" placeholder="Timer (min)">
+                            <button class="timer-btn" data-device="light-bedroom">Set</button>
+                        </div>
+                    </div>
+
+                    <div class="device-card" data-device="ac-bedroom">
+                        <div class="device-header">
+                            <i class="fas fa-snowflake"></i>
+                            <h3>AC</h3>
+                        </div>
+                        <div class="device-status">
+                            <span id="ac-bedroom-status" class="status off">OFF</span>
+                        </div>
+                        <button class="device-toggle" data-device="ac-bedroom">
+                            <i class="fas fa-power-off"></i>
+                        </button>
+                        <div class="timer-control">
+                            <input type="number" id="timer-ac-bedroom" min="1" max="60" placeholder="Timer (min)">
+                            <button class="timer-btn" data-device="ac-bedroom">Set</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kitchen -->
+            <section class="room-card" data-room="kitchen">
+                <div class="room-header">
+                    <i class="fas fa-utensils"></i>
+                    <h2>Kitchen</h2>
+                </div>
+                <div class="devices-grid">
+                    <div class="device-card" data-device="light-kitchen">
+                        <div class="device-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Light</h3>
+                        </div>
+                        <div class="device-status">
+                            <span id="light-kitchen-status" class="status off">OFF</span>
+                        </div>
+                        <button class="device-toggle" data-device="light-kitchen">
+                            <i class="fas fa-power-off"></i>
+                        </button>
+                        <div class="timer-control">
+                            <input type="number" id="timer-light-kitchen" min="1" max="60" placeholder="Timer (min)">
+                            <button class="timer-btn" data-device="light-kitchen">Set</button>
+                        </div>
+                    </div>
+
+                    <div class="device-card" data-device="door-kitchen">
+                        <div class="device-header">
+                            <i class="fas fa-lock"></i>
+                            <h3>Door Lock</h3>
+                        </div>
+                        <div class="device-status">
+                            <span id="door-kitchen-status" class="status locked">LOCKED</span>
+                        </div>
+                        <button class="device-toggle" data-device="door-kitchen">
+                            <i class="fas fa-lock-open"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
